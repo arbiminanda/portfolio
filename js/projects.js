@@ -185,6 +185,55 @@ const PROJECTS = [
       { src: "assets/hc-dashboard-pengaduan.png", caption: "Issue report dashboard: reports by division and their status." }
     ],
     links: []
+  },
+  {
+    id: "tms",
+    accent: "#6B3FA0",
+    title: "Talent Management System (Design)",
+    category: "Human Capital · System Design · Algorithms",
+    period: "2026",
+    role: "System Designer (design only; implementation by the PLN Icon Plus IT team)",
+    summary: "A complete design specification for a Talent Management System at PLN Icon Plus: modules, functional requirements, talent profile and succession algorithms, data model, API, UI, and test cases, written so the IT team can implement it in a waterfall process.",
+    problem: "Talent identification, succession readiness, expiry of potential assessments, and vacancy monitoring were spread across reports and spreadsheets, and there were no shared, auditable rules for determining a talent profile.",
+    contributions: [
+      "Defined nine modules and a role-based access matrix covering HC admins, the assessment unit (UPAC), employees, and management.",
+      "Specified 24 functional requirements with priorities, traceable to the modules and screens.",
+      "Designed the nine-box talent profile logic: performance and potential levels, nine profiles with ranks, and thresholds stored as parameters rather than hard-coded values.",
+      "Designed the succession algorithm: eligibility criteria, a weighted candidate score, and succession availability (for example 15/20 = 75%).",
+      "Specified assessment expiry monitoring, vacancy duration calculation, and the long-list filter logic.",
+      "Produced the data model (17 tables), the nightly batch pipeline and import validation, the API contract (22 endpoints), and UI behavior for seven screens.",
+      "Wrote 23 test vectors and UAT scenarios, plus a six-phase waterfall plan with approval gates."
+    ],
+    stack: ["System design", "Process modeling", "Talent profile algorithms", "Data modeling", "REST API design", "UAT planning", "Waterfall"],
+    challenges: [
+      {
+        title: "Rules that can be implemented and tested",
+        problem: "A talent system is only useful if its rules are exact. Thresholds, weights, and tie-breakers had to be defined so that two developers would produce the same result.",
+        solution: "Each formula is written with its parameters, a worked example, and test vectors. The nine-box table is stored as reference data, so changing policy does not require changing code."
+      },
+      {
+        title: "Making the design deliverable to a separate IT team",
+        problem: "The IT team needed to build the system without the designer present, which meant every screen, edge case, and open question had to be documented.",
+        solution: "The specification covers requirements, algorithms, data, API, UI states, security, and an explicit list of assumptions and open questions to be confirmed by HC management."
+      }
+    ],
+    hardware: null,
+    stats: [
+      { value: "24", label: "functional requirements" },
+      { value: "9", label: "talent profile rules" },
+      { value: "17", label: "data tables" },
+      { value: "23", label: "test vectors" }
+    ],
+    gallery: [
+      { src: "assets/tms-menu.png", caption: "Employee menu: personnel data, potential assessment history, positions, 360 multi-rater, job master data, training, certification, and performance goal values." },
+      { src: "assets/tms-dashboard.png", caption: "HC dashboard: talent pool, assessment monitoring, vacancy monitoring, blacklist, succession chart, and data management, with notifications." },
+      { src: "assets/tms-longlist.png", caption: "Talent pool (long list) filters: target grade, talent profile, development blacklist status, profession tree, training and certification categories, and rotation or promotion intent." },
+      { src: "assets/tms-asesmen.png", caption: "Potential assessment list with status, validity, and remaining validity filters." },
+      { src: "assets/tms-vacancy.png", caption: "Vacancy list with required headcount, grade, profession tree, duration vacant, and a search-successor action." },
+      { src: "assets/tms-succession.png", caption: "Succession chart: target position, succession availability (15/20 = 75%), and ranked candidates with scores." },
+      { src: "assets/tms-talent-matrix.png", caption: "Nine-box reference: the performance and potential pair determines the talent profile and its rank." }
+    ],
+    links: []
   }
 ];
 
