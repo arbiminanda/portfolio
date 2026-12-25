@@ -329,6 +329,15 @@ const MINI_PROJECTS = [
       { src: "assets/cvd-singular-values.png", caption: "Singular values of the dataset on a log scale: a few large values capture most of the structure." },
       { src: "assets/cvd-energy.png", caption: "Cumulative energy of the singular values, showing how many components are needed to explain the data." }
     ]
+  },
+  {
+    title: "Fence Calculator (Light Steel Reng)",
+    category: "Web calculator · GitHub Pages",
+    period: "",
+    role: "Developer",
+    summary: "A web calculator for light-steel fences (baja ringan). Enter the fence dimensions and it estimates the number of reng battens, C-channel posts, dinabol anchors, and roofing bolts, plus the material cost, with an optional anti-climb slanted lip.",
+    stack: ["Web calculator", "GitHub Pages"],
+    url: "https://arbiminanda.github.io/fence-calculator"
   }
 ];
 
@@ -347,8 +356,9 @@ const CONFERENCE_PAPERS = [
       "Structured the system into four subsystems (sensor, microclimate optimization, photovoltaics, and gateway), with results viewable on a smartphone."
     ],
     gallery: [
-      { src: "assets/conf-greenhouse-pv.png", caption: "Photovoltaics subsystem: PV modules feed a DC-coupled path (solar charge controller and battery) and an AC-coupled path (PV inverter and battery inverter)." },
-      { src: "assets/conf-greenhouse-control.png", caption: "Microclimate optimization subsystem: a microcontroller with a real-time clock switches the HAF fan, the exhaust fan, and the shutter ventilation." }
+      { src: "assets/conf-gh-fig1.png", caption: "Fig. 1. Three-dimensional design of the greenhouse, with PV modules on the roof and the growing area inside (8 m × 5 m, 3 m high)." },
+      { src: "assets/conf-gh-fig8-9.png", caption: "Figs. 8 and 9. Fluid dynamics simulation results for two combinations of ventilation, HAF fan, and exhaust fan, showing the air-flow distribution inside the greenhouse." },
+      { src: "assets/conf-gh-fig10.png", caption: "Fig. 10. Functional design of the photovoltaics subsystem: PV modules feed a DC-coupled path and an AC-coupled path with inverters and batteries." }
     ]
   },
   {
@@ -364,9 +374,9 @@ const CONFERENCE_PAPERS = [
       "Described a remote monitoring architecture (onsite display, gateway, cloud server, and web or mobile applications) that matches the SmartFarm system in this portfolio."
     ],
     gallery: [
-      { src: "assets/conf-chamber-design.png", caption: "Chamber design: the evaporator room, the heater and humidifier, the ducting for air flow, and the plant trays on each level." },
-      { src: "assets/conf-chamber-humidity.png", caption: "Humidity control test: relative humidity falls from about 95% to the 40% RH specification limit in roughly 25 minutes." },
-      { src: "assets/conf-chamber-architecture.png", caption: "System architecture: the control subsystem sends data over UART to the gateway, which forwards it over MQTT to the remote application." }
+      { src: "assets/conf-ch-fig7.png", caption: "Fig. 7. Design of the air handling unit (AHU): condenser, compressor, evaporator room, fan, heater, and humidifier, with air flow through the plant trays." },
+      { src: "assets/conf-ch-fig14.png", caption: "Fig. 14. Analysis of test results on a psychrometric chart, tracking the cooling module as it dehumidifies the chamber toward the 40% RH lower limit." },
+      { src: "assets/conf-ch-fig23.png", caption: "Fig. 23. Remote user input received by the hardware: a setting sent from the remote application reaches the control subsystem through the gateway (MQTT, then UART)." }
     ]
   },
   {
@@ -382,8 +392,9 @@ const CONFERENCE_PAPERS = [
       "Identified the fabrication challenges that remain: back-end-of-line (BEOL) process compatibility, contamination management, and the design flexibility of the RSE layer."
     ],
     gallery: [
-      { src: "assets/conf-reram-benchmark.png", caption: "Benchmark comparison of MTP, OTP, anti-fuse, and RW-OTP memories by operation voltage, programming time, on/off ratio, retention, endurance, and technology node." },
-      { src: "assets/conf-reram-fabrication.png", caption: "Fabrication challenges for embedded ReRAM: BEOL process compatibility, contamination control, and RSE design flexibility." }
+      { src: "assets/conf-rr-fig1.png", caption: "Fig. 1. Configuration of ReRAM arrays and the formation of a conductive filament with oxygen vacancies in the Ta2O5 layer." },
+      { src: "assets/conf-rr-fig2.png", caption: "Fig. 2. Challenges in embedded ReRAM fabrication: BEOL process compatibility, contamination control, and RSE design flexibility." },
+      { src: "assets/conf-rr-fig6.png", caption: "Fig. 6. ReRAM structure and formation process for RW-OTP: the layered TiN, HfON, and Pt stack and the step-by-step fabrication sequence." }
     ]
   }
 ];
