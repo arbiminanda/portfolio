@@ -1,5 +1,4 @@
-// Data proyek. Tambahkan proyek baru sebagai entri baru di array ini.
-// Field "image" boleh null; isi dengan path ke file di folder assets/ bila sudah ada.
+// Main projects. Add a new project as a new object in this array.
 const PROJECTS = [
   {
     id: "smartfarm",
@@ -8,75 +7,75 @@ const PROJECTS = [
     category: "IoT · Web · Backend",
     period: "2023 – 2024",
     role: "Fullstack Engineer & Tech Lead",
-    summary: "Sistem IoT untuk monitoring dan kontrol kondisi growth chamber secara real-time, dari sensor di hardware sampai dashboard web.",
-    problem: "Growth chamber untuk budidaya tanaman perlu dipantau dan diatur suhu, kelembapan, dan cahayanya dari jarak jauh, sekaligus bisa dioperasikan langsung oleh operator di lokasi.",
+    summary: "An IoT system for real-time monitoring and control of plant growth chambers, from sensors on the hardware to a web dashboard.",
+    problem: "Growth chambers for plant cultivation need their temperature, humidity, and light monitored and adjusted remotely, while operators on site can also run them directly.",
     contributions: [
-      "Membangun backend Express.js dengan MySQL untuk data kondisi historis, setpoint, hak akses per chamber, dan unduhan Excel berdasarkan rentang tanggal.",
-      "Mengembangkan web dashboard React untuk monitoring live, grafik historis, pengaturan setpoint, foto kamera, dan panel admin.",
-      "Mengembangkan gateway onsite berbasis Python di Raspberry Pi dan Beelink, termasuk antarmuka layar sentuh untuk operator.",
-      "Mengimplementasikan autentikasi JWT untuk pengguna dan deviceKey untuk perangkat, serta notifikasi email otomatis.",
-      "Mengintegrasikan API dengan aplikasi mobile dan service deteksi berbasis Flask.",
-      "Memimpin tim riset: membagi tugas, mereview hasil kerja, dan menjadi penghubung antara kebutuhan pengguna dan implementasi."
+      "Built the Express.js backend with MySQL for historical condition data, setpoints, per-chamber access rights, and Excel exports by date range.",
+      "Developed the React web dashboard for live monitoring, historical charts, setpoint control, camera photos, and an admin panel.",
+      "Developed the onsite gateway in Python on Raspberry Pi and Beelink, including a touchscreen interface for operators.",
+      "Implemented JWT authentication for users and deviceKey authentication for devices, plus automated email notifications.",
+      "Integrated the API with the mobile app and a Flask-based detection service.",
+      "Led the research team: divided tasks, reviewed work, and connected user needs with implementation."
     ],
     stack: ["Express.js", "Node.js", "MySQL", "React.js", "Server-Sent Events", "JWT", "Python", "Raspberry Pi", "Arduino", "Flask", "Nodemailer", "k6"],
     challenges: [
       {
-        title: "Koneksi real-time sering terputus",
-        problem: "Saat chamber menyala dalam waktu lama, koneksi SSE sering terputus dan data live berhenti tampil.",
-        solution: "Menambahkan penanganan error dan mekanisme reconnect di sisi backend dan gateway. LCD juga tidak lagi mati saat koneksi hilang."
+        title: "Real-time connection kept dropping",
+        problem: "When a chamber ran for a long time, the SSE connection often dropped and live data stopped updating.",
+        solution: "Added error handling and reconnect logic on both the backend and the gateway. The LCD no longer shuts off when the connection is lost."
       },
       {
-        title: "Angka live terlalu sering berubah",
-        problem: "Data yang diperbarui setiap saat membuat angka sulit dibaca oleh pengguna.",
-        solution: "Menampilkan nilai rata-rata dengan update setiap 10 detik. Data aktual tetap disimpan di Raspberry Pi."
+        title: "Live values changed too often",
+        problem: "Values updated constantly, which made them hard for users to read.",
+        solution: "Display averaged values updated every 10 seconds. Raw data is still stored on the Raspberry Pi."
       },
       {
-        title: "Data hilang saat gateway restart",
-        problem: "Gateway yang restart secara berkala menyebabkan data live dan setpoint kosong.",
-        solution: "Memperbaiki alur pembacaan dan penyimpanan nilai terakhir, sehingga tampilan dan kontrol tetap konsisten setelah restart."
+        title: "Data lost when the gateway restarted",
+        problem: "The gateway restarts on a schedule, and each restart left live data and setpoints empty.",
+        solution: "Fixed how the last known values are read and saved, so the display and control stay consistent after a restart."
       },
       {
-        title: "Satu basis kode untuk perangkat berbeda",
-        problem: "Chamber memiliki resolusi layar, jumlah kamera, dan jenis gateway yang berbeda.",
-        solution: "Menyesuaikan kode gateway agar mendukung layar 1024x600 dan chamber dengan lima kamera, serta berjalan di Raspberry Pi maupun Beelink."
+        title: "One codebase for different hardware",
+        problem: "Chambers differ in screen resolution, camera count, and gateway type.",
+        solution: "Adapted the gateway code to support a 1024x600 screen and chambers with five cameras, running on both Raspberry Pi and Beelink."
       },
       {
-        title: "Kondisi kritis tidak terpantau",
-        problem: "Admin perlu tahu saat chamber offline, air humidifier habis, atau sensor bermasalah tanpa harus memantau dashboard terus-menerus.",
-        solution: "Notifikasi email otomatis untuk chamber offline lebih dari 30 menit, air kosong, sensor fault, dan permintaan akses perangkat."
+        title: "Critical conditions went unnoticed",
+        problem: "Admins needed to know when a chamber went offline, the humidifier ran out of water, or a sensor failed, without watching the dashboard all day.",
+        solution: "Automated email alerts for chambers offline for more than 30 minutes, empty water tanks, sensor faults, and device access requests."
       }
     ],
-    hardwareGallery: [
-      { src: "assets/hardware-architecture.png", caption: "Arsitektur sistem: aplikasi, cloud, gateway, node, sensor, dan aktuator." },
-      { src: "assets/hardware-pcb.png", caption: "PCB interface custom yang menghubungkan mikrokontroler dengan sensor dan aktuator." },
-      { src: "assets/hardware-physical.png", caption: "Desain fisik rak tanam, ruang evaporator, dan panel kontrol." },
-      { src: "assets/hardware-onsite-display.png", caption: "Alur layar onsite: beranda, kontrol suhu, kelembapan, cahaya, dan foto." }
-    ],
     hardware: {
-      summary: "Perangkat fisik dirancang sebagai satu sistem terintegrasi. Mikrokontroler mengendalikan sensor dan aktuator, gateway Raspberry Pi menghubungkan data ke server, dan layar sentuh menjadi panel kontrol di lokasi.",
+      summary: "The physical device was designed as one integrated system. A microcontroller controls the sensors and actuators, a Raspberry Pi gateway passes data to the server, and a touchscreen serves as the on-site control panel.",
       items: [
-        "Mikrokontroler Arduino Mega 2560 membaca sensor suhu, kelembapan, dan cahaya.",
-        "Aktuator seperti heater, humidifier, kipas, dan LED dikendalikan melalui relay dan driver MOSFET.",
-        "Komunikasi UART antara mikrokontroler dan Raspberry Pi, dengan level converter sebagai penghubung tegangan.",
-        "PCB interface custom yang menghubungkan mikrokontroler dengan sensor dan aktuator melalui konektor.",
-        "Layar sentuh LCD sebagai antarmuka onsite untuk pengaturan suhu, kelembapan, cahaya, dan melihat foto.",
-        "Desain fisik ruang tanam bertingkat, ruang evaporator, dan panel daya 24V, 12V, dan 5V."
+        "An Arduino Mega 2560 reads temperature, humidity, and light sensors.",
+        "Actuators such as the heater, humidifier, fan, and grow LEDs are driven through relays and MOSFET drivers.",
+        "UART communication between the microcontroller and the Raspberry Pi, with a level converter between the two voltage levels.",
+        "A custom interface PCB that connects the microcontroller to sensors and actuators through connectors.",
+        "An LCD touchscreen as the on-site interface for adjusting temperature, humidity, and light settings and viewing photos.",
+        "The physical design of a multi-tier growing rack, an evaporator section, and a control panel with 24V, 12V, and 5V power supplies."
       ]
     },
+    hardwareGallery: [
+      { src: "assets/hardware-architecture.png", caption: "System architecture: applications, cloud server, gateway, node, sensors, and actuators." },
+      { src: "assets/hardware-pcb.png", caption: "Custom interface PCB that connects the microcontroller to sensors and actuators." },
+      { src: "assets/hardware-physical.png", caption: "Physical design of the growing racks, evaporator section, and control panel." },
+      { src: "assets/hardware-onsite-display.png", caption: "Onsite display flow: home, temperature, humidity, light control, and photos." }
+    ],
     stats: [
-      { value: "73", label: "task ditangani" },
-      { value: "39", label: "task backend" },
-      { value: "21", label: "task gateway" },
-      { value: "12", label: "task frontend" }
+      { value: "73", label: "tasks handled" },
+      { value: "39", label: "backend tasks" },
+      { value: "21", label: "gateway tasks" },
+      { value: "12", label: "frontend tasks" }
     ],
     gallery: [
-      { src: "assets/smartfarm-monitor.png", caption: "Halaman monitor untuk memantau banyak chamber sekaligus, dengan warna status per perangkat." },
-      { src: "assets/smartfarm-dashboard.png", caption: "Dashboard operator dengan nilai live, setpoint, dan kamera." },
-      { src: "assets/smartfarm-device-access.png", caption: "Halaman Device & Access untuk admin: daftar chamber, permintaan akses, dan pendaftaran perangkat." },
-      { src: "assets/smartfarm-erd.png", caption: "Struktur database: pengguna, perangkat, akses, data kondisi, dan log." }
+      { src: "assets/smartfarm-monitor.png", caption: "Monitor page for watching many chambers at once, with status colors per device." },
+      { src: "assets/smartfarm-dashboard.png", caption: "Operator dashboard with live values, setpoints, and cameras." },
+      { src: "assets/smartfarm-device-access.png", caption: "Device & Access page for admins: chamber list, access requests, and device registration." },
+      { src: "assets/smartfarm-erd.png", caption: "Database structure: users, devices, access, condition data, and logs." }
     ],
     links: [
-      { label: "Buka aplikasi web", url: "https://smartfarm-web-3-0.vercel.app/" }
+      { label: "Open web app", url: "https://smartfarm-web-3-0.vercel.app/" }
     ]
   },
   {
@@ -86,65 +85,117 @@ const PROJECTS = [
     category: "Mobile App · Backend",
     period: "2023 – 2024",
     role: "Backend Engineer",
-    summary: "Aplikasi Android untuk membantu petani mengenali kondisi tanaman, memantau prakiraan cuaca, dan berdiskusi dengan ahli maupun komunitas.",
-    problem: "Petani membutuhkan cara praktis untuk mendeteksi kondisi tanaman dari foto, mengetahui prakiraan cuaca di wilayahnya, dan bertanya kepada ahli atau sesama petani.",
+    summary: "An Android app that helps farmers identify crop conditions, check weather forecasts, and discuss with experts and the community.",
+    problem: "Farmers need a practical way to detect crop conditions from a photo, check the weather forecast for their area, and ask questions of experts or fellow farmers.",
     contributions: [
-      "Merancang dan membangun backend API (Node.js dan MySQL) yang melayani seluruh fitur aplikasi Android.",
-      "Mengintegrasikan data prakiraan cuaca BMKG berdasarkan koordinat dan nama kota atau kabupaten.",
-      "Membangun alur upload foto hasil deteksi dan riwayat deteksi.",
-      "Mengembangkan chat privat dengan ahli, thread komunitas, komentar, dan sistem vote.",
-      "Mengintegrasikan login dengan Google, login dengan email, username, atau nomor HP, serta alur reset password.",
-      "Membangun notifikasi push Firebase Cloud Messaging dan notifikasi email untuk pesan dan komentar baru.",
-      "Menyusun dokumentasi teknis API dan aturan payload yang disepakati dengan tim mobile."
+      "Designed and built the backend API (Node.js and MySQL) that serves every feature of the Android app.",
+      "Integrated BMKG weather forecast data by coordinates and by city or regency name.",
+      "Built the upload flow for detection photos and the detection history.",
+      "Developed private chat with experts, community threads, comments, and voting.",
+      "Integrated Google sign-in, login with email, username, or phone number, and the password reset flow.",
+      "Built push notifications with Firebase Cloud Messaging and email notifications for new messages and comments.",
+      "Wrote the API technical documentation and the payload rules agreed with the mobile team."
     ],
     stack: ["Node.js", "Express.js", "MySQL", "JWT", "Google Sign-In", "Firebase Cloud Messaging", "Nodemailer", "BMKG API", "Android"],
     challenges: [
       {
-        title: "Token push notifikasi per perangkat",
-        problem: "Satu pengguna bisa login di beberapa perangkat, sehingga token notifikasi menumpuk dan notifikasi bisa salah sasaran.",
-        solution: "Memindahkan token ke tabel user_devices, memperbarui waktu login terakhir, menghapus token ganda, dan menjalankan job untuk perangkat yang tidak aktif lebih dari satu minggu."
+        title: "Push notification tokens per device",
+        problem: "One user can log in on several devices, so notification tokens piled up and notifications could reach the wrong device.",
+        solution: "Moved tokens into a user_devices table, updated the last login time at each login, removed duplicate tokens, and added a job that clears devices inactive for more than one week."
       },
       {
-        title: "Data cuaca dari sumber resmi",
-        problem: "Data BMKG tersedia per wilayah dengan struktur yang harus dipetakan agar sesuai dengan tampilan aplikasi.",
-        solution: "Membuat endpoint daftar kota dan kabupaten yang sudah dibersihkan dan diurutkan, serta prakiraan cuaca berdasarkan koordinat atau nama wilayah, lengkap dengan ikon cuaca."
+        title: "Weather data from an official source",
+        problem: "BMKG publishes forecasts per region in a structure that had to be mapped to the app's display.",
+        solution: "Built an endpoint for the cleaned and sorted list of cities and regencies, and a forecast endpoint by coordinates or region name, complete with weather icons."
       },
       {
-        title: "Format API yang tidak seragam",
-        problem: "Format respons dan payload antar endpoint belum konsisten sehingga menyulitkan tim mobile.",
-        solution: "Menyepakati aturan payload (query parameter untuk GET, JSON untuk POST tanpa file, dan multipart untuk upload) lalu melakukan refactor struktur respons."
+        title: "Inconsistent API formats",
+        problem: "Response and payload formats differed between endpoints, which made the mobile team's work harder.",
+        solution: "Agreed on payload rules (query parameters for GET, JSON for POST without files, multipart for uploads) and refactored the response structure."
       },
       {
-        title: "Request sulit dilacak saat debugging",
-        problem: "Tanpa catatan yang memadai, sulit mengetahui apa yang terjadi saat ada error dari aplikasi.",
-        solution: "Menyimpan log setiap request ke database termasuk form-data dan detail file, sambil menyembunyikan data sensitif seperti id_token Google."
+        title: "Requests were hard to trace while debugging",
+        problem: "Without adequate logs, it was difficult to see what happened when the app reported an error.",
+        solution: "Stored every request in the database, including form data and file details, while masking sensitive values such as the Google id_token."
       }
     ],
     hardware: null,
     stats: [
-      { value: "52", label: "task ditangani" },
-      { value: "51", label: "task backend" }
+      { value: "52", label: "tasks handled" },
+      { value: "51", label: "backend tasks" }
     ],
     gallery: [
-      { src: "assets/ganesalens-weather.png", caption: "Halaman cuaca: prakiraan per tanggal untuk wilayah yang dipilih, lengkap dengan suhu, kelembapan, dan kondisi cuaca." },
-      { src: "assets/ganesalens-login.png", caption: "Halaman login dengan email, username, atau nomor HP." },
-      { src: "assets/ganesalens-detection.png", caption: "Ambil foto atau pilih dari galeri untuk deteksi kondisi tanaman." },
-      { src: "assets/ganesalens-gallery.png", caption: "Riwayat deteksi beserta hasil dan tanggalnya." },
-      { src: "assets/ganesalens-community.png", caption: "Forum komunitas dengan thread, komentar, dan vote." },
-      { src: "assets/ganesalens-erd.png", caption: "Struktur database untuk pengguna, file, thread, dan chat." }
+      { src: "assets/ganesalens-weather.png", caption: "Weather page: daily forecasts for the selected area, with temperature, humidity, and conditions." },
+      { src: "assets/ganesalens-login.png", caption: "Login screen with email, username, or phone number." },
+      { src: "assets/ganesalens-detection.png", caption: "Take a photo or pick one from the gallery to run a crop condition detection." },
+      { src: "assets/ganesalens-gallery.png", caption: "Detection history, with results and dates." },
+      { src: "assets/ganesalens-community.png", caption: "Community forum with threads, comments, and votes." },
+      { src: "assets/ganesalens-erd.png", caption: "Database structure for users, files, threads, and chats." }
+    ],
+    links: []
+  },
+  {
+    id: "pmgm",
+    accent: "#2B4C7E",
+    title: "PMGM Performance Monitoring Dashboard",
+    category: "Human Capital · Dashboard · Automation",
+    period: "2024 – 2025",
+    role: "Performance Management Officer (OJT final project)",
+    summary: "A monitoring dashboard for the employee performance management process (PMGM) at PLN Icon Plus. It gives Champion PMGM and employees one view of progress and guidance, replacing manual monitoring.",
+    problem: "Performance management runs through SAP SF PMGM, with Champion PMGM supporting employees in each division. In the second semester of 2024, 373 issue reports came in. Nearly half came from confusion about PMGM steps and empty KPI data, and gathering monitoring data by hand took the admin more than 30 minutes each time.",
+    contributions: [
+      "Defined the monitoring parameters for each stage of the cycle: planning (KPI milestones, feedback requests, approvals), monitoring (KPI realization and submission), and evaluation (360 feedback and rater status).",
+      "Mapped the data sources from SAP SF PMGM reports and prepared them in Google Sheets with formulas.",
+      "Built the dashboard in Looker Studio with a home summary, stage menus, a guide and FAQ page, and a list of Champion PMGM.",
+      "Wrote a Python script that refreshes the dashboard data, cutting the refresh from more than 30 minutes to under 30 seconds.",
+      "Ran the dashboard in parallel during development from November 2024, then introduced it to Champion PMGM, who reported that it helped them monitor progress and find guidance."
+    ],
+    stack: ["Looker Studio", "Google Sheets", "Google Sheets API", "Python", "SAP SF PMGM", "Data analysis"],
+    challenges: [
+      {
+        title: "Monitoring data was slow and manual",
+        problem: "Each monitoring update took more than 30 minutes and was only available once per workday.",
+        solution: "A Python script refreshes the data in under 30 seconds, so the dashboard can now be updated every hour on workdays."
+      },
+      {
+        title: "Too many issue reports",
+        problem: "Employees reported issues mainly because they did not know the PMGM steps or had empty KPI data.",
+        solution: "The dashboard shows each employee's progress per stage, highlights missing items, and includes a guide and FAQ so employees can resolve issues on their own."
+      },
+      {
+        title: "Proving impact during development",
+        problem: "The dashboard had to show a real improvement, not only a good design.",
+        solution: "It ran in parallel with the process and was compared against the issue volume and monitoring accuracy from before launch."
+      }
+    ],
+    hardware: null,
+    stats: [
+      { value: "<30s", label: "data refresh, down from 30+ minutes" },
+      { value: "27.4%", label: "fewer issue reports" },
+      { value: "37.7%", label: "higher monitoring accuracy" },
+      { value: "73%", label: "lower admin workload" }
+    ],
+    gallery: [
+      { src: "assets/hc-dashboard-home.png", caption: "Home: PMGM progress summary per stage, with completion charts and a breakdown by division." },
+      { src: "assets/hc-dashboard-plan.png", caption: "Performance planning stage: KPI milestones, feedback requests, and approval status." },
+      { src: "assets/hc-dashboard-monitor.png", caption: "Performance monitoring stage: KPI realization and submission status." },
+      { src: "assets/hc-dashboard-eval.png", caption: "Performance evaluation stage: 360 feedback and rater status." },
+      { src: "assets/hc-dashboard-faq.png", caption: "Guide and FAQ menu with SOP and frequently asked questions for employees." },
+      { src: "assets/hc-dashboard-script.png", caption: "Python script that refreshes the dashboard data, with a log of each data download run." },
+      { src: "assets/hc-dashboard-pengaduan.png", caption: "Issue report dashboard: reports by division and their status." }
     ],
     links: []
   }
 ];
 
-// Proyek kecil yang ditampilkan sebagai daftar ringkas di bawah proyek utama.
+// Smaller projects shown as a compact list below the main projects.
 const MINI_PROJECTS = [
   {
     title: "Meta Learning",
     category: "Website · GitHub Pages",
     period: "",
-    role: "Pengembang website",
-    summary: "Website untuk lembaga les privat Meta Belajar di Bandung. Halaman utamanya memuat program les (online dan tatap muka), keunggulan, jangkauan wilayah, dan informasi pendaftaran.",
+    role: "Website developer",
+    summary: "A website for Meta Belajar, a private tutoring center in Bandung. The homepage presents tutoring programs (online and in person), key advantages, service coverage areas, and registration details.",
     stack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
     url: "https://arbiminanda.github.io/meta-learning/"
   },
@@ -152,77 +203,77 @@ const MINI_PROJECTS = [
     title: "Timekeeper",
     category: "Web app · GitHub Pages",
     period: "",
-    role: "Pengembang",
-    summary: "Aplikasi time keeper untuk acara. Anda menyusun rundown, mengatur durasi tiap sesi, lalu menjalankan hitung mundur per sesi termasuk overtime. Sisa waktu seluruh acara ikut dipantau dari satu layar.",
+    role: "Developer",
+    summary: "A time keeper app for events. Build a run-of-show, set a duration for each session, run per-session countdowns with overtime, and track the remaining time for the whole event from one screen.",
     stack: [],
     url: "https://arbiminanda.github.io/timekeeper"
   }
 ];
 
-// Tools testing automation yang pernah dipakai. Field "links" boleh kosong.
+// Testing tools I have used. The links array can be empty.
 const TESTING_TOOLS = [
   {
-    name: "Selenium dan Cucumber (Java)",
-    summary: "Otomasi test web dengan Selenium WebDriver dan Java. Saya mulai dari test login sukses dan gagal dengan assertion, lalu mengembangkannya menjadi data-driven test dari file CSV dan dari Cucumber Scenario Outline, lengkap dengan laporan HTML.",
+    name: "Selenium and Cucumber (Java)",
+    summary: "Web UI test automation with Selenium WebDriver and Java. I started with login tests for success and failure, with assertions, then extended them into data-driven tests from a CSV file and from Cucumber Scenario Outlines, with HTML reports.",
     stack: ["Java", "Selenium WebDriver", "JUnit", "Cucumber", "WebDriverManager", "opencsv", "Maven"],
     gallery: [
-      { src: "assets/testing-selenium-login.png", caption: "Test login sukses: setelah login, username ditampilkan di dashboard dan dicek dengan assertion." },
-      { src: "assets/testing-selenium-cucumber-report.png", caption: "Laporan Cucumber untuk Scenario Outline: setiap baris data dijalankan sebagai test terpisah." },
-      { src: "assets/testing-selenium-cucumber-jvm.png", caption: "Laporan HTML Cucumber dari salah satu project automation saya, lengkap dengan ringkasan hasil." }
+      { src: "assets/testing-selenium-login.png", caption: "Successful login test: after login, the username on the dashboard is checked with an assertion." },
+      { src: "assets/testing-selenium-cucumber-report.png", caption: "Cucumber report for a Scenario Outline: each data row runs as its own test." },
+      { src: "assets/testing-selenium-cucumber-jvm.png", caption: "HTML Cucumber report from one of my automation projects, with a results summary." }
     ],
     links: [
-      { label: "Repo DDT (CSV dan Cucumber)", url: "https://github.com/arbiminanda19/ddt-selenium-appium-csv-cucumber" },
-      { label: "Repo demo Cucumber", url: "https://github.com/arbiminanda/dot-nest-automation" }
+      { label: "DDT repo (CSV and Cucumber)", url: "https://github.com/arbiminanda19/ddt-selenium-appium-csv-cucumber" },
+      { label: "Cucumber demo repo", url: "https://github.com/arbiminanda/dot-nest-automation" }
     ]
   },
   {
     name: "Appium (Java)",
-    summary: "Otomasi test aplikasi Android dengan Appium dan Java. Saya menyiapkan capabilities untuk emulator Android 12, membuka aplikasi dari file APK, mencari locator dengan Appium Inspector, lalu menerapkan data-driven test yang sama seperti pada versi web.",
+    summary: "Android app test automation with Appium and Java. I set up capabilities for an Android 12 emulator, launch the app from an APK file, find locators with Appium Inspector, and apply the same data-driven approach used on the web.",
     stack: ["Java", "Appium", "Appium Inspector", "Android Emulator", "JUnit", "Cucumber"],
     gallery: [
-      { src: "assets/testing-appium-emulator.png", caption: "Aplikasi dibuka di emulator Android 12 dari file APK melalui Appium." },
-      { src: "assets/testing-appium-inspector.png", caption: "Appium Inspector untuk mencari locator elemen dengan XPath." },
-      { src: "assets/testing-appium-csv.png", caption: "Data-driven test di mobile: satu skrip dijalankan untuk setiap baris data dari CSV." }
+      { src: "assets/testing-appium-emulator.png", caption: "The app launches on an Android 12 emulator from an APK file, through Appium." },
+      { src: "assets/testing-appium-inspector.png", caption: "Appium Inspector for finding element locators with XPath." },
+      { src: "assets/testing-appium-csv.png", caption: "Mobile data-driven test: one script runs for each row of CSV data." }
     ],
     links: [
-      { label: "Repo DDT (CSV dan Cucumber)", url: "https://github.com/arbiminanda19/ddt-selenium-appium-csv-cucumber" }
+      { label: "DDT repo (CSV and Cucumber)", url: "https://github.com/arbiminanda19/ddt-selenium-appium-csv-cucumber" }
     ]
   },
   {
     name: "Katalon Studio",
-    summary: "Otomasi test web, API, dan mobile dengan Katalon Studio. Mencakup record and playback, object repository, test suite, DDT, BDD dengan Cucumber, test API dengan validasi JSON, hingga mobile dengan Appium. Saya juga menyusun materi pelatihan tentang topik ini.",
+    summary: "Web, API, and mobile test automation with Katalon Studio. Covers record and playback, object repository, test suites, DDT, BDD with Cucumber, API testing with JSON validation, and mobile testing with Appium. I also wrote training material on these topics.",
     stack: ["Katalon Studio", "Groovy", "Cucumber", "Appium", "Git"],
     gallery: [
-      { src: "assets/testing-katalon-log.png", caption: "Hasil test suite di Katalon: log eksekusi tiap test case." },
-      { src: "assets/testing-katalon-report.png", caption: "Laporan HTML yang dihasilkan Katalon setelah test suite selesai." },
-      { src: "assets/testing-katalon-mobile.png", caption: "Menjalankan test mobile di emulator Android dari Katalon Studio." }
+      { src: "assets/testing-katalon-log.png", caption: "Katalon test suite results: the execution log for each test case." },
+      { src: "assets/testing-katalon-report.png", caption: "HTML report generated by Katalon after a test suite run." },
+      { src: "assets/testing-katalon-mobile.png", caption: "Running a mobile test on an Android emulator from Katalon Studio." }
     ],
     links: [
-      { label: "Repo demo web (Katalon)", url: "https://github.com/arbiminanda/sauce-demo-web-test-katalon" },
-      { label: "Repo API dan localStorage (Katalon)", url: "https://github.com/arbiminanda19/katalon-api-web-localstorage" }
+      { label: "Web demo repo (Katalon)", url: "https://github.com/arbiminanda/sauce-demo-web-test-katalon" },
+      { label: "API and localStorage repo (Katalon)", url: "https://github.com/arbiminanda19/katalon-api-web-localstorage" }
     ]
   },
   {
     name: "Robot Framework (Python)",
-    summary: "Otomasi test dengan Robot Framework dan Selenium, dilengkapi script Python untuk memproses hasil test. Salah satu alur yang saya buat menjalankan test unduh laporan, lalu memperbarui dashboard di Google Sheets secara otomatis.",
+    summary: "Test automation with Robot Framework and Selenium, plus Python scripts that process the results. One flow I built runs a report-download test, then updates a dashboard in Google Sheets automatically.",
     stack: ["Python", "Robot Framework", "Selenium", "gspread", "Google Sheets API"],
     gallery: [
-      { src: "assets/testing-robot-run.png", caption: "Hasil run Robot Framework: enam test lulus, dan script Python memperbarui empat sheet di Google Sheets." }
+      { src: "assets/testing-robot-run.png", caption: "Robot Framework run: six tests passed, and a Python script updated four sheets in Google Sheets." }
     ],
     links: []
   },
   {
     name: "Cypress (JavaScript)",
-    summary: "Otomasi test web end-to-end dengan Cypress dan JavaScript. Saya menyusun project dari nol: konfigurasi E2E, custom commands, helper untuk action dan assertion, laporan Mochawesome, dan screenshot otomatis saat test gagal. Setelah itu saya menambahkan BDD dengan Cucumber dan data-driven test dari CSV.",
+    summary: "End-to-end web test automation with Cypress and JavaScript. I set up the project from scratch: E2E configuration, custom commands, action and assertion helpers, Mochawesome reports, and automatic screenshots on failed tests. I then added BDD with Cucumber and data-driven tests from CSV.",
     stack: ["JavaScript", "Cypress", "Node.js", "Mochawesome", "cypress-cucumber-preprocessor", "cypress-xpath", "CSV"],
     gallery: [
-      { src: "assets/testing-cypress-run.png", caption: "Cypress Test Runner menjalankan test di browser, dengan langkah test di panel kiri dan aplikasi di panel kanan." },
-      { src: "assets/testing-cypress-bdd.png", caption: "Setup BDD: cucumber dan cypress-cucumber-preprocessor ditambahkan ke konfigurasi project." },
-      { src: "assets/testing-cypress-ddt.png", caption: "Data-driven test: test login membaca data dari test_data.csv, lalu dijalankan untuk setiap baris data." }
+      { src: "assets/testing-cypress-run.png", caption: "Cypress Test Runner running a test in the browser, with test steps on the left and the app on the right." },
+      { src: "assets/testing-cypress-bdd.png", caption: "BDD setup: cucumber and cypress-cucumber-preprocessor added to the project configuration." },
+      { src: "assets/testing-cypress-ddt.png", caption: "Data-driven test: the login test reads data from test_data.csv and runs once for each row." }
     ],
     links: [
-      { label: "Repo lengkap (Cypress, API, BDD, DDT)", url: "https://github.com/arbiminanda19/cypress-web-api-bdd-ddt" },
-      { label: "Repo web (Cypress)", url: "https://github.com/arbiminanda19/cypress-web-orm" }
+      { label: "Full repo (Cypress, API, BDD, DDT)", url: "https://github.com/arbiminanda19/cypress-web-api-bdd-ddt" },
+      { label: "Web repo (Cypress)", url: "https://github.com/arbiminanda19/cypress-web-orm" }
     ]
   }
 ];

@@ -14,8 +14,8 @@ const figures = (stats) => stats.map((s) =>
   `<p class="figure"><strong>${esc(s.value)}</strong>${esc(s.label)}</p>`).join("");
 
 function renderRows() {
-  const list = document.getElementById("project-list");
-  list.innerHTML = PROJECTS.map((p) => `
+  const listEl = document.getElementById("project-list");
+  listEl.innerHTML = PROJECTS.map((p) => `
     <article class="row" data-id="${esc(p.id)}" tabindex="0" style="--accent:${esc(p.accent)}">
       <div class="row-main">
         <h3>${esc(p.title)}</h3>
@@ -25,7 +25,7 @@ function renderRows() {
       </div>
       <div class="row-side">
         ${figures(p.stats)}
-        <span class="open">Buka detail</span>
+        <span class="open">View details</span>
       </div>
     </article>
   `).join("");
@@ -45,12 +45,12 @@ function projectDetail(p) {
   const challenges = p.challenges.map((c) => `
     <div class="challenge">
       <h4>${esc(c.title)}</h4>
-      <p><strong>Masalah.</strong> ${esc(c.problem)}</p>
-      <p><strong>Solusi.</strong> ${esc(c.solution)}</p>
+      <p><strong>Problem.</strong> ${esc(c.problem)}</p>
+      <p><strong>Solution.</strong> ${esc(c.solution)}</p>
     </div>`).join("");
 
   const hardware = p.hardware ? `
-    <h3>Desain hardware</h3>
+    <h3>Hardware design</h3>
     <p>${esc(p.hardware.summary)}</p>
     ${p.hardwareGallery ? gallery(p.hardwareGallery) : ""}
     ${list(p.hardware.items)}` : "";
@@ -67,13 +67,13 @@ function projectDetail(p) {
 
     ${p.gallery ? gallery(p.gallery) : ""}
 
-    <h3>Latar belakang</h3>
+    <h3>Background</h3>
     <p>${esc(p.problem)}</p>
 
-    <h3>Peran saya</h3>
+    <h3>My role</h3>
     ${list(p.contributions)}
 
-    <h3>Tantangan dan solusi</h3>
+    <h3>Challenges and solutions</h3>
     ${challenges}
 
     ${hardware}
@@ -81,7 +81,7 @@ function projectDetail(p) {
     <h3>Tech stack</h3>
     <p class="stack">${p.stack.map(esc).join(", ")}</p>
 
-    <h3>Angka</h3>
+    <h3>Key figures</h3>
     ${figures(p.stats)}
     ${links}`;
 }
@@ -104,14 +104,32 @@ function closeModal() {
   document.body.classList.remove("no-scroll");
 }
 
-modal.addEventListener("click", (e) => {
-  if (e.target === modal || e.target.classList.contains("close")) closeModal();
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape") return;
-  if (!lightbox.hidden) closeLightbox();
-  else if (!modal.hidden) closeModal();
-});
+function renderMini() {
+  const ul = document.getElementById("mini-list");
+  ul.innerHTML = MINI_PROJECTS.map((m) => `
+    <li class="mini-item">
+      <div>
+        <h4>${esc(m.title)}</h4>
+        <p class="meta">${[m.category, m.period].filter(Boolean).map(esc).join(" · ")}</p>
+        <p class="summary">${esc(m.summary)}</p>
+        ${m.stack.length ? `<p class="stack">${m.stack.map(esc).join(", ")}</p>` : ""}
+      </div>
+      <a class="mini-link" href="${esc(m.url)}" target="_blank" rel="noopener">Visit website</a>
+    </li>`).join("");
+}
+
+function renderTesting() {
+  const el = document.getElementById("testing-list");
+  el.innerHTML = TESTING_TOOLS.map((t) => `
+    <article class="tool">
+      <h3>${esc(t.name)}</h3>
+      <p class="summary">${esc(t.summary)}</p>
+      <p class="stack">${t.stack.map(esc).join(", ")}</p>
+      ${gallery(t.gallery)}
+      ${t.links.length ? `<p class="links">${t.links.map((l) =>
+        `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("  ")}</p>` : ""}
+    </article>`).join("");
+}
 
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = lightbox.querySelector("img");
@@ -130,6 +148,10 @@ function closeLightbox() {
   lightboxImg.src = "";
 }
 
+modal.addEventListener("click", (e) => {
+  if (e.target === modal || e.target.classList.contains("close")) closeModal();
+});
+
 document.addEventListener("click", (e) => {
   const img = e.target.closest("img[data-zoom]");
   if (img) openLightbox(img.src, img.alt);
@@ -143,34 +165,13 @@ lightbox.addEventListener("click", (e) => {
   if (e.target === lightbox || e.target.classList.contains("lb-close")) closeLightbox();
 });
 
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (!lightbox.hidden) closeLightbox();
+  else if (!modal.hidden) closeModal();
+});
+
 document.getElementById("year").textContent = new Date().getFullYear();
-function renderMini() {
-  const ul = document.getElementById("mini-list");
-  ul.innerHTML = MINI_PROJECTS.map((m) => `
-    <li class="mini-item">
-      <div>
-        <h4>${esc(m.title)}</h4>
-        <p class="meta">${[m.category, m.period].filter(Boolean).map(esc).join(" · ")}</p>
-        <p class="summary">${esc(m.summary)}</p>
-        ${m.stack.length ? `<p class="stack">${m.stack.map(esc).join(", ")}</p>` : ""}
-      </div>
-      <a class="mini-link" href="${esc(m.url)}" target="_blank" rel="noopener">Buka website</a>
-    </li>`).join("");
-}
-
-function renderTesting() {
-  const el = document.getElementById("testing-list");
-  el.innerHTML = TESTING_TOOLS.map((t) => `
-    <article class="tool">
-      <h3>${esc(t.name)}</h3>
-      <p class="summary">${esc(t.summary)}</p>
-      <p class="stack">${t.stack.map(esc).join(", ")}</p>
-      ${gallery(t.gallery)}
-      ${t.links.length ? `<p class="links">${t.links.map((l) =>
-        `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("  ")}</p>` : ""}
-    </article>`).join("");
-}
-
 renderRows();
 renderMini();
 renderTesting();
