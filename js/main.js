@@ -108,14 +108,28 @@ function renderMini() {
   const ul = document.getElementById("mini-list");
   ul.innerHTML = MINI_PROJECTS.map((m) => `
     <li class="mini-item">
-      <div>
+      <div class="mini-body">
         <h4>${esc(m.title)}</h4>
         <p class="meta">${[m.category, m.period].filter(Boolean).map(esc).join(" · ")}</p>
         <p class="summary">${esc(m.summary)}</p>
         ${m.stack.length ? `<p class="stack">${m.stack.map(esc).join(", ")}</p>` : ""}
+        ${m.gallery ? gallery(m.gallery) : ""}
       </div>
-      <a class="mini-link" href="${esc(m.url)}" target="_blank" rel="noopener">Visit website</a>
+      ${m.url ? `<a class="mini-link" href="${esc(m.url)}" target="_blank" rel="noopener">Visit website</a>` : ""}
     </li>`).join("");
+}
+
+function renderConferences() {
+  const el = document.getElementById("conference-list");
+  el.innerHTML = CONFERENCE_PAPERS.map((c) => `
+    <article class="tool paper">
+      <p class="tag-line">${esc(c.venue)} · ${esc(c.role)}</p>
+      <h3>${esc(c.title)}</h3>
+      <p class="meta">${esc(c.authors)}</p>
+      <p class="summary">${esc(c.summary)}</p>
+      <ul class="highlights">${c.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+      ${gallery(c.gallery)}
+    </article>`).join("");
 }
 
 function renderTesting() {
@@ -175,3 +189,4 @@ document.getElementById("year").textContent = new Date().getFullYear();
 renderRows();
 renderMini();
 renderTesting();
+renderConferences();

@@ -15,9 +15,10 @@ const PROJECTS = [
       "Developed the onsite gateway in Python on Raspberry Pi and Beelink, including a touchscreen interface for operators.",
       "Implemented JWT authentication for users and deviceKey authentication for devices, plus automated email notifications.",
       "Integrated the API with the mobile app and a Flask-based detection service.",
-      "Led the research team: divided tasks, reviewed work, and connected user needs with implementation."
+      "Led the research team: divided tasks, reviewed work, and connected user needs with implementation.",
+      "Managed the cloud and deployment: domain and shared hosting setup, web app deployment (manual upload to cPanel, with Vercel as an auto-deploy backup), backend deployment by git pull on the server, and environment and database configuration."
     ],
-    stack: ["Express.js", "Node.js", "MySQL", "React.js", "Server-Sent Events", "JWT", "Python", "Raspberry Pi", "Arduino", "Flask", "Nodemailer", "k6"],
+    stack: ["Express.js", "Node.js", "MySQL", "React.js", "Cloud server", "cPanel hosting", "Vercel", "Git deployment", "Server-Sent Events", "JWT", "Python", "Raspberry Pi", "Arduino", "Flask", "k6"],
     challenges: [
       {
         title: "Real-time connection kept dropping",
@@ -43,6 +44,11 @@ const PROJECTS = [
         title: "Critical conditions went unnoticed",
         problem: "Admins needed to know when a chamber went offline, the humidifier ran out of water, or a sensor failed, without watching the dashboard all day.",
         solution: "Automated email alerts for chambers offline for more than 30 minutes, empty water tanks, sensor faults, and device access requests."
+      },
+      {
+        title: "Pages returned 404 in production",
+        problem: "After the React web app was deployed to the server, opening a direct URL such as /register, or refreshing any page, returned 404 Not Found.",
+        solution: "Fixed the server routing so every path is served through the app's entry page, and kept the deployment steps in the technical documentation so each release follows the same process."
       }
     ],
     hardware: {
@@ -94,9 +100,10 @@ const PROJECTS = [
       "Developed private chat with experts, community threads, comments, and voting.",
       "Integrated Google sign-in, login with email, username, or phone number, and the password reset flow.",
       "Built push notifications with Firebase Cloud Messaging and email notifications for new messages and comments.",
-      "Wrote the API technical documentation and the payload rules agreed with the mobile team."
+      "Wrote the API technical documentation and the payload rules agreed with the mobile team.",
+      "Managed backend hosting and deployment: environment setup on cPanel, Node.js version management, git-integrated deployment, and the MySQL database setup for local development and production."
     ],
-    stack: ["Node.js", "Express.js", "MySQL", "JWT", "Google Sign-In", "Firebase Cloud Messaging", "Nodemailer", "BMKG API", "Android"],
+    stack: ["Node.js", "Express.js", "MySQL", "cPanel hosting", "Git deployment", "JWT", "Google Sign-In", "Firebase Cloud Messaging", "Nodemailer", "BMKG API", "Android"],
     challenges: [
       {
         title: "Push notification tokens per device",
@@ -117,6 +124,11 @@ const PROJECTS = [
         title: "Requests were hard to trace while debugging",
         problem: "Without adequate logs, it was difficult to see what happened when the app reported an error.",
         solution: "Stored every request in the database, including form data and file details, while masking sensitive values such as the Google id_token."
+      },
+      {
+        title: "Environment mismatch on the shared server",
+        problem: "The backend had to run on a shared hosting server, with a Node.js version and environment variables that matched local development.",
+        solution: "Documented the environment setup on cPanel and the steps to change the Node.js version, and connected the server directory to the git remote so deployments are repeatable."
       }
     ],
     hardware: null,
@@ -234,6 +246,53 @@ const PROJECTS = [
       { src: "assets/tms-talent-matrix.png", caption: "Nine-box reference: the performance and potential pair determines the talent profile and its rank." }
     ],
     links: []
+  },
+  {
+    id: "alp",
+    accent: "#00529C",
+    title: "Action Learning Project: Stroberi Kasir (BRI)",
+    category: "Action Learning · Digital Financial Inclusion",
+    period: "Oct – Dec 2026",
+    role: "Team Lead, Kelompok 20 (10 members)",
+    summary: "An action learning project with Bank Rakyat Indonesia (BRI) to detect declining micro-business health earlier, using the Stroberi Kasir bookkeeping app as a source of daily sales data for BRI's credit monitoring.",
+    problem: "BRI's micro-loan problems usually surface around month 18 after disbursement, because a debtor's business decline is only noticed once repayments are already late. Most micro debtors keep no financial records, so their sales cannot be tracked.",
+    contributions: [
+      "Led a 10-member cross-company team through eight weeks of business immersion with a BRI Unit and BRILink agents, and coordinated mentor and coach sessions.",
+      "Ran the problem analysis with a fishbone diagram and 5 Whys, then a weighted idea-prioritization that selected the Stroberi Kasir solution (weighted score 4.30 of 5).",
+      "Analyzed 843 Google Play reviews of Stroberi Kasir to shape user interview questions, and compared its features with competing bookkeeping apps.",
+      "Designed and ran a micro-pilot with two UMKM businesses (7 Nov – 2 Dec 2026), with a quick guide, daily WhatsApp reminders, and before-and-after reviews.",
+      "Built an early warning system (EWS) dashboard prototype that flags each debtor as green, grey, yellow, or red, and an impact simulation estimating monitoring time per debtor falling from 14.11 to 2.90 minutes (a simulation, not yet field-measured).",
+      "Prepared the final report and presentation deck, including risks, KPIs, and recommendations for the next phase."
+    ],
+    stack: ["Action learning", "Business analysis", "Fishbone & 5 Whys", "Customer journey mapping", "Prototyping", "Data analysis", "Stakeholder management"],
+    challenges: [
+      {
+        title: "Choosing the right problem to solve",
+        problem: "There were many possible causes of late-detected debtor problems, both upstream (credit approval) and downstream (monitoring after disbursement).",
+        solution: "Used a fishbone diagram, 5 Whys, and weighted scoring. The team focused on downstream monitoring first, because it could build on an existing app and ecosystem instead of a new system."
+      },
+      {
+        title: "Behavior change, not just a new tool",
+        problem: "UMKM owners stop recording sales when the benefit is not immediate, so the data needed for early warning never forms.",
+        solution: "Simplified the logging flow, added a quick guide and WhatsApp reminders, and proposed incentives such as consistency points and weekly profit summaries."
+      },
+      {
+        title: "A pilot too small to prove impact",
+        problem: "The pilot covered only two UMKM businesses, so results could only indicate direction, not prove impact.",
+        solution: "Stated the limits clearly in the deck and proposed the next validation step: expanding the pilot to 5 to 10 BRI units with time-motion measurements."
+      }
+    ],
+    hardware: null,
+    stats: [
+      { value: "10", label: "team members" },
+      { value: "843", label: "app reviews analyzed" },
+      { value: "2", label: "UMKM in the micro-pilot" },
+      { value: "8", label: "weeks of business immersion" }
+    ],
+    gallery: [],
+    links: [
+      { label: "Open the presentation", url: "https://arbiminanda.github.io/alp-presentation" }
+    ]
   }
 ];
 
@@ -256,6 +315,76 @@ const MINI_PROJECTS = [
     summary: "A time keeper app for events. Build a run-of-show, set a duration for each session, run per-session countdowns with overtime, and track the remaining time for the whole event from one screen.",
     stack: [],
     url: "https://arbiminanda.github.io/timekeeper"
+  },
+  {
+    title: "Cardiovascular Diseases Classification using Singular Value Decomposition",
+    category: "Data science · Python",
+    period: "",
+    role: "Author",
+    summary: "A classification study of cardiovascular disease (CVD) using principal component analysis computed through singular value decomposition (SVD). On a public dataset of 300 patients (150 with CVD, 150 normal) with 11 attributes, the first three principal component coordinates separate CVD patients from normal patients, although the two classes are not fully separated.",
+    stack: ["Python", "NumPy", "Matplotlib", "Google Colab", "SVD", "PCA"],
+    url: null,
+    gallery: [
+      { src: "assets/cvd-scatter.png", caption: "Patients plotted in the space of the first three principal components: CVD patients (red crosses) and normal patients (blue circles)." },
+      { src: "assets/cvd-singular-values.png", caption: "Singular values of the dataset on a log scale: a few large values capture most of the structure." },
+      { src: "assets/cvd-energy.png", caption: "Cumulative energy of the singular values, showing how many components are needed to explain the data." }
+    ]
+  }
+];
+
+// Conference papers, shown in the Conference experience section.
+const CONFERENCE_PAPERS = [
+  {
+    title: "Design and Simulation of Smart Greenhouse for Agrivoltaics Microclimates Optimization",
+    venue: "ISESD 2021 · IEEE",
+    authors: "Muhammad Arbi Minanda, Irman Idris, Dadang Sumardi",
+    role: "First author",
+    summary: "An IoT-based smart greenhouse that uses agrivoltaics (solar panels mounted over the growing area) as its standalone power source, while still letting enough sunlight reach the plants.",
+    highlights: [
+      "Designed the greenhouse, its microclimate optimization mechanism, and the agrivoltaics configuration, with PV panels oriented north to south at a 30° tilt in a chessboard pattern.",
+      "Simulated fluid dynamics and temperature, showing that ventilation, a horizontal air flow (HAF) fan, and an exhaust fan together keep temperature and humidity in an optimum range.",
+      "Quantified the design trade-off: 24 panels on the roof produce 51% shade in the greenhouse, balancing energy generation against plant light.",
+      "Structured the system into four subsystems (sensor, microclimate optimization, photovoltaics, and gateway), with results viewable on a smartphone."
+    ],
+    gallery: [
+      { src: "assets/conf-greenhouse-pv.png", caption: "Photovoltaics subsystem: PV modules feed a DC-coupled path (solar charge controller and battery) and an AC-coupled path (PV inverter and battery inverter)." },
+      { src: "assets/conf-greenhouse-control.png", caption: "Microclimate optimization subsystem: a microcontroller with a real-time clock switches the HAF fan, the exhaust fan, and the shutter ventilation." }
+    ]
+  },
+  {
+    title: "Design and Implementation of Plant Growth Chamber System with Broad Spectrum and High Intensity Lighting: Chili Cultivations Case Study",
+    venue: "ISESD 2022 · IEEE",
+    authors: "Muhammad Arbi Minanda, Irman Idris",
+    role: "First author",
+    summary: "A plant growth chamber that was upgraded with broad-spectrum, high-intensity LED lighting after a field comparison showed that chili grown under sunlight outperformed chili grown in the chamber.",
+    highlights: [
+      "Started from a field comparison: chili seeds grown in a screenhouse at Ewindo Purwakarta did better than those grown in the ITB chamber, pointing to a lighting gap.",
+      "Upgraded the chamber with horticultural LEDs covering blue to red wavelengths for photosynthesis.",
+      "Showed the chamber holds temperature between 5 and 50 °C (lights off) and 10 and 50 °C (lights on), humidity between 40 and 90% RH, and light intensity up to 15,000 lux.",
+      "Described a remote monitoring architecture (onsite display, gateway, cloud server, and web or mobile applications) that matches the SmartFarm system in this portfolio."
+    ],
+    gallery: [
+      { src: "assets/conf-chamber-design.png", caption: "Chamber design: the evaporator room, the heater and humidifier, the ducting for air flow, and the plant trays on each level." },
+      { src: "assets/conf-chamber-humidity.png", caption: "Humidity control test: relative humidity falls from about 95% to the 40% RH specification limit in roughly 25 minutes." },
+      { src: "assets/conf-chamber-architecture.png", caption: "System architecture: the control subsystem sends data over UART to the gateway, which forwards it over MQTT to the remote application." }
+    ]
+  },
+  {
+    title: "ReRAM for Embedded Application: A Review",
+    venue: "ISESD 2021 · IEEE",
+    authors: "Muhammad Arbi Minanda, Muhammad Fakhrudin, Mochammad Rizky Abadi Sutoyo, Muhamad Amin Sulthoni",
+    role: "First author",
+    summary: "A literature review that compares resistive RAM (ReRAM) benchmarks for embedded applications, where memory must be low-cost, low-power, and durable in both retention and endurance.",
+    highlights: [
+      "Reviewed several studies with different ReRAM device structures, comparing their advantages and disadvantages from each study's point of view.",
+      "Compared benchmark data, including the operation voltage, programming time, on/off ratio, retention, endurance, and technology node, across MTP, OTP, and anti-fuse memories and the RW-OTP reference.",
+      "Highlighted why embedded ReRAM integrated into CMOS is attractive: it removes the external memory chip, which lowers latency and power and reduces the security risk of an external memory bus.",
+      "Identified the fabrication challenges that remain: back-end-of-line (BEOL) process compatibility, contamination management, and the design flexibility of the RSE layer."
+    ],
+    gallery: [
+      { src: "assets/conf-reram-benchmark.png", caption: "Benchmark comparison of MTP, OTP, anti-fuse, and RW-OTP memories by operation voltage, programming time, on/off ratio, retention, endurance, and technology node." },
+      { src: "assets/conf-reram-fabrication.png", caption: "Fabrication challenges for embedded ReRAM: BEOL process compatibility, contamination control, and RSE design flexibility." }
+    ]
   }
 ];
 

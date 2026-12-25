@@ -282,3 +282,20 @@ footer {
 .tool .gallery { margin-top: 24px; }
 .tool .links { margin-top: 20px; font-size: 15px; }
 .tool .links a { color: var(--accent); font-weight: 500; }
+
+/* Makalah konferensi dan daftar poin */
+.paper .tag-line { margin-top: 4px; }
+.paper h3 { font-family: var(--display); font-size: 1.5rem; font-weight: 700; line-height: 1.2; margin-top: 8px; }
+.paper .meta { margin-top: 8px; }
+.paper .summary { margin-top: 12px; }
+.highlights { margin-top: 18px; }
+.highlights li {
+  position: relative; padding-left: 22px; margin-top: 10px; max-width: 64ch; color: var(--ink-2); font-size: 16px;
+}
+.highlights li::before {
+  content: ""; position: absolute; left: 0; top: 0.72em; width: 10px; height: 2px; background: var(--accent);
+}
+.tool .gallery { margin-top: 24px; }
+.mini-body { flex: 1; min-width: 0; }
+.mini-item .gallery { margin-top: 18px; }
+.mini-item .gallery img { height: 240px; }
