@@ -158,3 +158,71 @@ const MINI_PROJECTS = [
     url: "https://arbiminanda.github.io/timekeeper"
   }
 ];
+
+// Tools testing automation yang pernah dipakai. Field "links" boleh kosong.
+const TESTING_TOOLS = [
+  {
+    name: "Selenium dan Cucumber (Java)",
+    summary: "Otomasi test web dengan Selenium WebDriver dan Java. Saya mulai dari test login sukses dan gagal dengan assertion, lalu mengembangkannya menjadi data-driven test dari file CSV dan dari Cucumber Scenario Outline, lengkap dengan laporan HTML.",
+    stack: ["Java", "Selenium WebDriver", "JUnit", "Cucumber", "WebDriverManager", "opencsv", "Maven"],
+    gallery: [
+      { src: "assets/testing-selenium-login.png", caption: "Test login sukses: setelah login, username ditampilkan di dashboard dan dicek dengan assertion." },
+      { src: "assets/testing-selenium-cucumber-report.png", caption: "Laporan Cucumber untuk Scenario Outline: setiap baris data dijalankan sebagai test terpisah." },
+      { src: "assets/testing-selenium-cucumber-jvm.png", caption: "Laporan HTML Cucumber dari salah satu project automation saya, lengkap dengan ringkasan hasil." }
+    ],
+    links: [
+      { label: "Repo DDT (CSV dan Cucumber)", url: "https://github.com/arbiminanda19/ddt-selenium-appium-csv-cucumber" },
+      { label: "Repo demo Cucumber", url: "https://github.com/arbiminanda/dot-nest-automation" }
+    ]
+  },
+  {
+    name: "Appium (Java)",
+    summary: "Otomasi test aplikasi Android dengan Appium dan Java. Saya menyiapkan capabilities untuk emulator Android 12, membuka aplikasi dari file APK, mencari locator dengan Appium Inspector, lalu menerapkan data-driven test yang sama seperti pada versi web.",
+    stack: ["Java", "Appium", "Appium Inspector", "Android Emulator", "JUnit", "Cucumber"],
+    gallery: [
+      { src: "assets/testing-appium-emulator.png", caption: "Aplikasi dibuka di emulator Android 12 dari file APK melalui Appium." },
+      { src: "assets/testing-appium-inspector.png", caption: "Appium Inspector untuk mencari locator elemen dengan XPath." },
+      { src: "assets/testing-appium-csv.png", caption: "Data-driven test di mobile: satu skrip dijalankan untuk setiap baris data dari CSV." }
+    ],
+    links: [
+      { label: "Repo DDT (CSV dan Cucumber)", url: "https://github.com/arbiminanda19/ddt-selenium-appium-csv-cucumber" }
+    ]
+  },
+  {
+    name: "Katalon Studio",
+    summary: "Otomasi test web, API, dan mobile dengan Katalon Studio. Mencakup record and playback, object repository, test suite, DDT, BDD dengan Cucumber, test API dengan validasi JSON, hingga mobile dengan Appium. Saya juga menyusun materi pelatihan tentang topik ini.",
+    stack: ["Katalon Studio", "Groovy", "Cucumber", "Appium", "Git"],
+    gallery: [
+      { src: "assets/testing-katalon-log.png", caption: "Hasil test suite di Katalon: log eksekusi tiap test case." },
+      { src: "assets/testing-katalon-report.png", caption: "Laporan HTML yang dihasilkan Katalon setelah test suite selesai." },
+      { src: "assets/testing-katalon-mobile.png", caption: "Menjalankan test mobile di emulator Android dari Katalon Studio." }
+    ],
+    links: [
+      { label: "Repo demo web (Katalon)", url: "https://github.com/arbiminanda/sauce-demo-web-test-katalon" },
+      { label: "Repo API dan localStorage (Katalon)", url: "https://github.com/arbiminanda19/katalon-api-web-localstorage" }
+    ]
+  },
+  {
+    name: "Robot Framework (Python)",
+    summary: "Otomasi test dengan Robot Framework dan Selenium, dilengkapi script Python untuk memproses hasil test. Salah satu alur yang saya buat menjalankan test unduh laporan, lalu memperbarui dashboard di Google Sheets secara otomatis.",
+    stack: ["Python", "Robot Framework", "Selenium", "gspread", "Google Sheets API"],
+    gallery: [
+      { src: "assets/testing-robot-run.png", caption: "Hasil run Robot Framework: enam test lulus, dan script Python memperbarui empat sheet di Google Sheets." }
+    ],
+    links: []
+  },
+  {
+    name: "Cypress (JavaScript)",
+    summary: "Otomasi test web end-to-end dengan Cypress dan JavaScript. Saya menyusun project dari nol: konfigurasi E2E, custom commands, helper untuk action dan assertion, laporan Mochawesome, dan screenshot otomatis saat test gagal. Setelah itu saya menambahkan BDD dengan Cucumber dan data-driven test dari CSV.",
+    stack: ["JavaScript", "Cypress", "Node.js", "Mochawesome", "cypress-cucumber-preprocessor", "cypress-xpath", "CSV"],
+    gallery: [
+      { src: "assets/testing-cypress-run.png", caption: "Cypress Test Runner menjalankan test di browser, dengan langkah test di panel kiri dan aplikasi di panel kanan." },
+      { src: "assets/testing-cypress-bdd.png", caption: "Setup BDD: cucumber dan cypress-cucumber-preprocessor ditambahkan ke konfigurasi project." },
+      { src: "assets/testing-cypress-ddt.png", caption: "Data-driven test: test login membaca data dari test_data.csv, lalu dijalankan untuk setiap baris data." }
+    ],
+    links: [
+      { label: "Repo lengkap (Cypress, API, BDD, DDT)", url: "https://github.com/arbiminanda19/cypress-web-api-bdd-ddt" },
+      { label: "Repo web (Cypress)", url: "https://github.com/arbiminanda19/cypress-web-orm" }
+    ]
+  }
+];

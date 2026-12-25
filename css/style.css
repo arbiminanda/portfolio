@@ -272,3 +272,13 @@ footer {
   background: var(--surface); color: var(--ink); border-color: var(--surface);
 }
 .lightbox .lb-close:hover { background: var(--paper); }
+
+/* Bagian testing */
+.tool { border-top: 1px solid var(--line); padding: 40px 0 8px; }
+.tool:first-of-type { border-top: 2px solid var(--ink); }
+.tool h3 { font-family: var(--display); font-size: 1.7rem; font-weight: 700; }
+.tool .summary { margin-top: 10px; max-width: 64ch; color: var(--ink-2); }
+.tool .stack { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+.tool .gallery { margin-top: 24px; }
+.tool .links { margin-top: 20px; font-size: 15px; }
+.tool .links a { color: var(--accent); font-weight: 500; }

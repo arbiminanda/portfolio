@@ -130,7 +130,7 @@ function closeLightbox() {
   lightboxImg.src = "";
 }
 
-modal.addEventListener("click", (e) => {
+document.addEventListener("click", (e) => {
   const img = e.target.closest("img[data-zoom]");
   if (img) openLightbox(img.src, img.alt);
 });
@@ -158,5 +158,19 @@ function renderMini() {
     </li>`).join("");
 }
 
+function renderTesting() {
+  const el = document.getElementById("testing-list");
+  el.innerHTML = TESTING_TOOLS.map((t) => `
+    <article class="tool">
+      <h3>${esc(t.name)}</h3>
+      <p class="summary">${esc(t.summary)}</p>
+      <p class="stack">${t.stack.map(esc).join(", ")}</p>
+      ${gallery(t.gallery)}
+      ${t.links.length ? `<p class="links">${t.links.map((l) =>
+        `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("  ")}</p>` : ""}
+    </article>`).join("");
+}
+
 renderRows();
 renderMini();
+renderTesting();
