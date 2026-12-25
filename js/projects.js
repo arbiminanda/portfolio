@@ -3,6 +3,7 @@
 const PROJECTS = [
   {
     id: "smartfarm",
+    accent: "#1F6B4E",
     title: "SmartFarm",
     category: "IoT · Web · Backend",
     period: "2023 – 2024",
@@ -45,6 +46,12 @@ const PROJECTS = [
         solution: "Notifikasi email otomatis untuk chamber offline lebih dari 30 menit, air kosong, sensor fault, dan permintaan akses perangkat."
       }
     ],
+    hardwareGallery: [
+      { src: "assets/hardware-architecture.png", caption: "Arsitektur sistem: aplikasi, cloud, gateway, node, sensor, dan aktuator." },
+      { src: "assets/hardware-pcb.png", caption: "PCB interface custom yang menghubungkan mikrokontroler dengan sensor dan aktuator." },
+      { src: "assets/hardware-physical.png", caption: "Desain fisik rak tanam, ruang evaporator, dan panel kontrol." },
+      { src: "assets/hardware-onsite-display.png", caption: "Alur layar onsite: beranda, kontrol suhu, kelembapan, cahaya, dan foto." }
+    ],
     hardware: {
       summary: "Perangkat fisik dirancang sebagai satu sistem terintegrasi. Mikrokontroler mengendalikan sensor dan aktuator, gateway Raspberry Pi menghubungkan data ke server, dan layar sentuh menjadi panel kontrol di lokasi.",
       items: [
@@ -62,13 +69,19 @@ const PROJECTS = [
       { value: "21", label: "task gateway" },
       { value: "12", label: "task frontend" }
     ],
-    image: null,
+    gallery: [
+      { src: "assets/smartfarm-monitor.png", caption: "Halaman monitor untuk memantau banyak chamber sekaligus, dengan warna status per perangkat." },
+      { src: "assets/smartfarm-dashboard.png", caption: "Dashboard operator dengan nilai live, setpoint, dan kamera." },
+      { src: "assets/smartfarm-device-access.png", caption: "Halaman Device & Access untuk admin: daftar chamber, permintaan akses, dan pendaftaran perangkat." },
+      { src: "assets/smartfarm-erd.png", caption: "Struktur database: pengguna, perangkat, akses, data kondisi, dan log." }
+    ],
     links: [
       { label: "Buka aplikasi web", url: "https://app.smartfarm.id" }
     ]
   },
   {
     id: "ganesalens",
+    accent: "#0E7A73",
     title: "GanesaLens",
     category: "Mobile App · Backend",
     period: "2023 – 2024",
@@ -112,7 +125,13 @@ const PROJECTS = [
       { value: "52", label: "task ditangani" },
       { value: "51", label: "task backend" }
     ],
-    image: null,
+    gallery: [
+      { src: "assets/ganesalens-login.png", caption: "Halaman login dengan email, username, atau nomor HP." },
+      { src: "assets/ganesalens-detection.png", caption: "Ambil foto atau pilih dari galeri untuk deteksi kondisi tanaman." },
+      { src: "assets/ganesalens-gallery.png", caption: "Riwayat deteksi beserta hasil dan tanggalnya." },
+      { src: "assets/ganesalens-community.png", caption: "Forum komunitas dengan thread, komentar, dan vote." },
+      { src: "assets/ganesalens-erd.png", caption: "Struktur database untuk pengguna, file, thread, dan chat." }
+    ],
     links: []
   }
 ];

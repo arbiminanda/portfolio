@@ -4,16 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Muhammad Arbi Minanda | Portofolio</title>
-  <meta name="description" content="Portofolio Muhammad Arbi Minanda: fullstack engineer dan tech lead tim riset pada proyek SmartFarm dan GanesaLens.">
+  <meta name="description" content="Portofolio Muhammad Arbi Minanda: fullstack engineer dan tech lead tim riset untuk sistem IoT SmartFarm dan aplikasi GanesaLens.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+  <a class="skip" href="#proyek">Lewati ke proyek</a>
+
   <header class="nav">
-    <a href="#top" class="logo">MAM<span>.</span></a>
+    <a href="#top" class="logo">Arbi Minanda</a>
     <nav>
       <a href="#tentang">Tentang</a>
       <a href="#proyek">Proyek</a>
+      <a href="#keahlian">Keahlian</a>
       <a href="#kontak">Kontak</a>
     </nav>
   </header>
@@ -21,36 +27,76 @@
   <main id="top">
 
     <section class="hero">
-      <p class="eyebrow">Fullstack Engineer · Tech Lead Tim Riset</p>
-      <h1>Muhammad Arbi Minanda</h1>
-      <p class="lead">Saya membangun sistem software dan IoT dari sisi hardware hingga web, mulai dari backend, gateway, dashboard, sampai aplikasi mobile.</p>
-      <div class="cta">
-        <a href="#proyek" class="btn primary">Lihat proyek</a>
-        <a href="#kontak" class="btn">Hubungi saya</a>
+      <div class="hero-text">
+        <h1>Dari sensor di rak tanam sampai aplikasi di tangan petani.</h1>
+        <p class="lead">Saya Muhammad Arbi Minanda, fullstack engineer dan tech lead tim riset. Saya mengerjakan backend, gateway, dashboard, dan hardware untuk sistem IoT, serta backend untuk aplikasi Android.</p>
+        <div class="cta">
+          <a href="#proyek" class="btn primary">Lihat proyek</a>
+          <a href="#kontak" class="btn">Hubungi saya</a>
+        </div>
       </div>
+
+      <figure class="rig" aria-label="Ilustrasi rak tanam dengan titik sensor">
+        <div class="shelf">
+          <span class="dot"></span>
+          <span class="label">Suhu</span>
+          <span class="reading">24,6 °C</span>
+        </div>
+        <div class="shelf">
+          <span class="dot"></span>
+          <span class="label">Kelembapan</span>
+          <span class="reading">63 %</span>
+        </div>
+        <div class="shelf">
+          <span class="dot signal"></span>
+          <span class="label">Cahaya</span>
+          <span class="reading">980 lux</span>
+        </div>
+        <figcaption>Ilustrasi. Setiap rak memiliki sensor dan aktuator yang dikendalikan dari gateway.</figcaption>
+      </figure>
     </section>
 
-    <section id="tentang" class="section">
+    <section id="tentang" class="section split">
       <h2>Tentang saya</h2>
-      <p>
-        Saya saat ini bekerja sebagai fullstack engineer sekaligus lead tim riset yang dibimbing dosen. Bersama dua rekan, saya menyusun dua produk secara paralel: SmartFarm, sistem IoT untuk growth chamber, dan GanesaLens, aplikasi Android untuk membantu petani.
-      </p>
-      <p>
-        Dalam satu tahun terakhir, saya menangani 137 task pengembangan, dengan 136 di antaranya sudah selesai dan diterapkan di production. Pekerjaan saya mencakup backend, gateway, web, dan desain hardware.
-      </p>
-      <ul class="stats">
-        <li><strong>137</strong> task ditangani</li>
-        <li><strong>136</strong> task selesai</li>
-        <li><strong>2</strong> produk utama</li>
-      </ul>
+      <div class="split-body">
+        <p>Saat ini saya bekerja sebagai fullstack engineer dan lead tim riset yang dibimbing dosen. Bersama dua rekan, saya menyusun dua produk secara paralel: SmartFarm, sistem IoT untuk growth chamber, dan GanesaLens, aplikasi Android untuk membantu petani.</p>
+        <p>Saya paling banyak berkontribusi di sisi backend dan integrasi, tetapi saya juga terlibat sampai ke gateway dan desain hardware, sehingga setiap bagian sistem bisa saya pahami dari hulu ke hilir.</p>
+        <p class="figures">
+          <span><strong>137</strong> task ditangani</span>
+          <span><strong>136</strong> selesai dan sudah di production</span>
+        </p>
+      </div>
     </section>
 
     <section id="proyek" class="section">
       <h2>Proyek</h2>
-      <div id="project-grid" class="grid"></div>
+      <p class="intro">Pilih proyek untuk melihat latar belakang, peran saya, dan tantangan yang berhasil diselesaikan.</p>
+      <div id="project-list" class="ledger"></div>
     </section>
 
-    <section id="kontak" class="section">
+    <section id="keahlian" class="section split">
+      <h2>Keahlian</h2>
+      <div class="skills">
+        <div>
+          <h3>Backend</h3>
+          <p>Node.js, Express.js, MySQL, JWT, Server-Sent Events, Firebase Cloud Messaging, Nodemailer</p>
+        </div>
+        <div>
+          <h3>Frontend dan mobile</h3>
+          <p>React.js, Android, dashboard real-time, dan integrasi API dengan aplikasi mobile</p>
+        </div>
+        <div>
+          <h3>Hardware dan gateway</h3>
+          <p>Arduino Mega 2560, Raspberry Pi, UART, sensor dan aktuator, desain PCB interface, Python</p>
+        </div>
+        <div>
+          <h3>Kualitas dan lainnya</h3>
+          <p>Unit test API, load test dengan k6, automation test web, Flask untuk service deteksi, dokumentasi teknis dan Postman</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak" class="section split">
       <h2>Kontak</h2>
       <ul class="contact">
         <li><a href="mailto:GANTI@email.com">GANTI@email.com</a></li>
@@ -62,12 +108,12 @@
   </main>
 
   <footer>
-    <p>© <span id="year"></span> Muhammad Arbi Minanda</p>
+    <p>Muhammad Arbi Minanda, <span id="year"></span></p>
   </footer>
 
   <div id="modal" class="modal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="close" aria-label="Tutup">×</button>
+      <button class="close" aria-label="Tutup detail proyek">Tutup</button>
       <div id="modal-content"></div>
     </div>
   </div>
