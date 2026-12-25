@@ -225,3 +225,25 @@ footer {
   background: var(--paper); border: 1px solid var(--line);
 }
 .gallery figcaption { font-size: 13px; color: var(--ink-2); margin-top: 8px; line-height: 1.45; }
+
+/* Proyek lainnya */
+.sub-heading { font-family: var(--display); font-size: 1.6rem; font-weight: 700; margin: 72px 0 8px; }
+.mini-list { border-top: 1px solid var(--line); }
+.mini-item {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 32px;
+  padding: 24px 0; border-bottom: 1px solid var(--line);
+}
+.mini-item h4 { font-family: var(--display); font-size: 1.35rem; font-weight: 700; }
+.mini-item .summary { margin-top: 8px; max-width: 60ch; color: var(--ink-2); }
+.mini-item .stack { margin-top: 8px; }
+.mini-link { white-space: nowrap; color: var(--accent); font-weight: 500; font-size: 15px; }
+@media (max-width: 560px) { .mini-item { flex-direction: column; gap: 12px; } }
+
+/* Bidang keahlian di hero */
+.areas { border-top: 2px solid var(--ink); }
+.areas li {
+  display: grid; grid-template-columns: 1fr; gap: 4px;
+  padding: 18px 0; border-bottom: 1px solid var(--line);
+}
+.areas strong { font-family: var(--display); font-size: 1.2rem; font-weight: 700; }
+.areas span { color: var(--ink-2); font-size: 15px; }

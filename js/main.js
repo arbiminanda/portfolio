@@ -112,4 +112,19 @@ document.addEventListener("keydown", (e) => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
+function renderMini() {
+  const ul = document.getElementById("mini-list");
+  ul.innerHTML = MINI_PROJECTS.map((m) => `
+    <li class="mini-item">
+      <div>
+        <h4>${esc(m.title)}</h4>
+        <p class="meta">${esc(m.category)} · ${esc(m.period)}</p>
+        <p class="summary">${esc(m.summary)}</p>
+        <p class="stack">${m.stack.map(esc).join(", ")}</p>
+      </div>
+      <a class="mini-link" href="${esc(m.url)}" target="_blank" rel="noopener">Buka website</a>
+    </li>`).join("");
+}
+
 renderRows();
+renderMini();

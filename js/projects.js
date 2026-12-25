@@ -135,3 +135,16 @@ const PROJECTS = [
     links: []
   }
 ];
+
+// Proyek kecil yang ditampilkan sebagai daftar ringkas di bawah proyek utama.
+const MINI_PROJECTS = [
+  {
+    title: "Meta Learning",
+    category: "Website · GitHub Pages",
+    period: "GANTI tahun",
+    role: "Pengembang website",
+    summary: "Website untuk lembaga les privat Meta Belajar di Bandung. Halaman utamanya memuat program les (online dan tatap muka), keunggulan, jangkauan wilayah, dan informasi pendaftaran.",
+    stack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+    url: "https://arbiminanda.github.io/meta-learning/"
+  }
+];
