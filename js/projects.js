@@ -76,7 +76,7 @@ const PROJECTS = [
       { src: "assets/smartfarm-erd.png", caption: "Struktur database: pengguna, perangkat, akses, data kondisi, dan log." }
     ],
     links: [
-      { label: "Buka aplikasi web", url: "https://app.smartfarm.id" }
+      { label: "Buka aplikasi web", url: "https://smartfarm-web-3-0.vercel.app/" }
     ]
   },
   {
@@ -126,6 +126,7 @@ const PROJECTS = [
       { value: "51", label: "task backend" }
     ],
     gallery: [
+      { src: "assets/ganesalens-weather.png", caption: "Halaman cuaca: prakiraan per tanggal untuk wilayah yang dipilih, lengkap dengan suhu, kelembapan, dan kondisi cuaca." },
       { src: "assets/ganesalens-login.png", caption: "Halaman login dengan email, username, atau nomor HP." },
       { src: "assets/ganesalens-detection.png", caption: "Ambil foto atau pilih dari galeri untuk deteksi kondisi tanaman." },
       { src: "assets/ganesalens-gallery.png", caption: "Riwayat deteksi beserta hasil dan tanggalnya." },
@@ -141,10 +142,19 @@ const MINI_PROJECTS = [
   {
     title: "Meta Learning",
     category: "Website · GitHub Pages",
-    period: "GANTI tahun",
+    period: "",
     role: "Pengembang website",
     summary: "Website untuk lembaga les privat Meta Belajar di Bandung. Halaman utamanya memuat program les (online dan tatap muka), keunggulan, jangkauan wilayah, dan informasi pendaftaran.",
     stack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
     url: "https://arbiminanda.github.io/meta-learning/"
+  },
+  {
+    title: "Timekeeper",
+    category: "Web app · GitHub Pages",
+    period: "",
+    role: "Pengembang",
+    summary: "Aplikasi time keeper untuk acara. Anda menyusun rundown, mengatur durasi tiap sesi, lalu menjalankan hitung mundur per sesi termasuk overtime. Sisa waktu seluruh acara ikut dipantau dari satu layar.",
+    stack: [],
+    url: "https://arbiminanda.github.io/timekeeper"
   }
 ];

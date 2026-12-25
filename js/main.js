@@ -6,7 +6,7 @@ const list = (items) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}<
 
 const gallery = (items) => `<div class="gallery">${items.map((g) => `
   <figure>
-    <img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy">
+    <img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy" data-zoom>
     <figcaption>${esc(g.caption)}</figcaption>
   </figure>`).join("")}</div>`;
 
@@ -108,7 +108,39 @@ modal.addEventListener("click", (e) => {
   if (e.target === modal || e.target.classList.contains("close")) closeModal();
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !modal.hidden) closeModal();
+  if (e.key !== "Escape") return;
+  if (!lightbox.hidden) closeLightbox();
+  else if (!modal.hidden) closeModal();
+});
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = lightbox.querySelector("img");
+
+function openLightbox(src, alt) {
+  lightboxImg.src = src;
+  lightboxImg.alt = alt;
+  lightboxImg.classList.remove("natural");
+  lightbox.hidden = false;
+  lightbox.scrollTop = 0;
+  lightbox.querySelector(".lb-close").focus();
+}
+
+function closeLightbox() {
+  lightbox.hidden = true;
+  lightboxImg.src = "";
+}
+
+modal.addEventListener("click", (e) => {
+  const img = e.target.closest("img[data-zoom]");
+  if (img) openLightbox(img.src, img.alt);
+});
+
+lightboxImg.addEventListener("click", (e) => {
+  e.stopPropagation();
+  lightboxImg.classList.toggle("natural");
+});
+lightbox.addEventListener("click", (e) => {
+  if (e.target === lightbox || e.target.classList.contains("lb-close")) closeLightbox();
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -118,9 +150,9 @@ function renderMini() {
     <li class="mini-item">
       <div>
         <h4>${esc(m.title)}</h4>
-        <p class="meta">${esc(m.category)} · ${esc(m.period)}</p>
+        <p class="meta">${[m.category, m.period].filter(Boolean).map(esc).join(" · ")}</p>
         <p class="summary">${esc(m.summary)}</p>
-        <p class="stack">${m.stack.map(esc).join(", ")}</p>
+        ${m.stack.length ? `<p class="stack">${m.stack.map(esc).join(", ")}</p>` : ""}
       </div>
       <a class="mini-link" href="${esc(m.url)}" target="_blank" rel="noopener">Buka website</a>
     </li>`).join("");
